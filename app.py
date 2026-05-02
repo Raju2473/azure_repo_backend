@@ -110,6 +110,8 @@ DEV_OTP_FALLBACK = (os.getenv("DEV_OTP_FALLBACK", "1").strip() == "1")
 db = SQLAlchemy(app)
 bcrypt = Bcrypt(app)
 mail = Mail(app)
+app.config['JWT_SECRET_KEY']=os.getenv('JWT_SECRET_KEY','PowerPulse@SecretKey2026')
+app.config['SECRET_KEY']=os.getenv('SECRET_KEY','Flask@SecretKey2026')
 jwt = JWTManager(app)
 
 EMAIL_REGEX = re.compile(r"^[^@\s]+@[^@\s]+\.[^@\s]+$")
