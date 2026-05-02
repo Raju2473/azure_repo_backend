@@ -62,6 +62,7 @@ def dbg(*parts):
 MYSQL_DB_URL = os.getenv(
     "DB_URL",
     "mysql://Rajesh:Goodmorning%40123@unique-server.mysql.database.azure.com:3306/powerpulse_backend")
+    
 
 DB_FALLBACK_SQLITE = (os.getenv("DB_FALLBACK_SQLITE", "1").strip() == "1")
 SQLITE_FALLBACK_URL = os.getenv("SQLITE_FALLBACK_URL", "sqlite:///powerpulse_fallback.db")
