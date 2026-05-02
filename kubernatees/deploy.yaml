@@ -1,0 +1,20 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: powerpulse-backend
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: powerpulse-backend
+  template:
+    metadata:
+      labels:
+        app: powerpulse-backend
+    spec:
+      containers:
+        - name: backend
+          image: powerulse.azurecr.io/powerpulse-backend:latest
+          imagePullPolicy: Always
+          ports:
+            - containerPort: 5000

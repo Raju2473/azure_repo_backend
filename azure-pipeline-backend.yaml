@@ -1,0 +1,50 @@
+trigger:
+- main
+
+pool:
+  vmImage: ubuntu-latest
+
+variables:
+  acrName: powerulse
+  imageName: powerpulse-backend
+  imageTag: $(Build.BuildId)
+
+
+stages:
+- stage: Build
+  displayName: Build & Push Backend Image
+  jobs:
+  - job: Build
+    steps:
+    - checkout: self
+
+    - task: Docker@2
+      displayName: Build and Push Backend Image
+      inputs:
+        command: buildAndPush
+        containerRegistry: acr-docker-registry
+        repository: $(imageName)
+        dockerfile: Dockerfile
+        tags: |
+          $(Build.BuildId)
+
+- stage: Deploy
+  displayName: Deploy Backend to AKS
+  dependsOn: Build
+  jobs:
+  - job: Deploy
+    pool:
+      vmImage: ubuntu-latest
+    steps:
+    - task: Kubernetes@1
+      displayName: Deploy Backend
+      inputs:
+        connectionType: 'Kubernetes Service Connection'
+        kubernetesServiceEndpoint: aks-arm-kuber
+        namespace: default
+        manifests: |
+          kubernatees/deploy.yaml
+          kubernatees/ser.yaml
+        containers: |
+          $(acrName).azure.io/$(imageName):$(Build.BuildId)
+             
