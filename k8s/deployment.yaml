@@ -14,7 +14,7 @@ spec:
     spec:
       containers:
         - name: backend
-          image: uniquecontainerregistry01.azurecr.io/powerpulse-backend:$(Build.BuildId)
+          image: uniquecontainerregistry01.azurecr.io/powerpulse-backend:latest
           imagePullPolicy: Always
           ports:
             - containerPort: 5000
