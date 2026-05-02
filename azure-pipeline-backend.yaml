@@ -5,7 +5,7 @@ pool:
   vmImage: ubuntu-latest
 
 variables:
-  acrName: powerulse
+  acrName: UniqueContainerRegistry01
   imageName: powerpulse-backend
   imageTag: $(Build.BuildId)
 
