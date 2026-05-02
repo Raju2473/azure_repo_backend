@@ -43,8 +43,8 @@ stages:
         kubernetesServiceEndpoint: kubernates
         namespace: default
         manifests: |
-          kubernatees/deploy.yaml
-          kubernatees/ser.yaml
+          k8s/deployment.yaml
+          k8s/service.yaml
         containers: |
           $(acrName).azure.io/$(imageName):$(Build.BuildId)
              
