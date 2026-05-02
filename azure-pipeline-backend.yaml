@@ -22,7 +22,7 @@ stages:
       displayName: Build and Push Backend Image
       inputs:
         command: buildAndPush
-        containerRegistry: acr-docker-registry
+        containerRegistry: containerRegistry
         repository: $(imageName)
         dockerfile: Dockerfile
         tags: |
@@ -40,7 +40,7 @@ stages:
       displayName: Deploy Backend
       inputs:
         connectionType: 'Kubernetes Service Connection'
-        kubernetesServiceEndpoint: aks-arm-kuber
+        kubernetesServiceEndpoint: kubernates
         namespace: default
         manifests: |
           kubernatees/deploy.yaml
